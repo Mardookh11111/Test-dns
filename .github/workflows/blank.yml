@@ -1,0 +1,13 @@
+name: Get My IP
+on: workflow_dispatch # این یعنی دکمه اجرای دستی فعال شود
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve Domain
+        run: |
+          echo "The Global IP for test.33k.ir is:"
+          nslookup test.33k.ir
+          echo "--------------------------------"
+          dig +short test.33k.ir
