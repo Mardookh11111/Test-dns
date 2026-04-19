@@ -1,0 +1,13 @@
+name: Check Domain IP
+on: [push, workflow_dispatch] # با هر تغییر یا به صورت دستی اجرا می‌شود
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve IP
+        run: |
+          echo "IP for your domain is:"
+          dig +short test.33k.ir
+          echo "Ping test:"
+          ping -c 1 test.33k.ir
